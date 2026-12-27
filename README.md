@@ -9,7 +9,7 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Status](https://img.shields.io/badge/status-archive-lightgrey)
 
-[About](#-about) · [Contents](#-contents) · [Naming convention](#-naming-convention) · [Methods](#-methods) · [How to run](#-how-to-run) · [Contact](#-contact)
+[About](#-about) · [Contents](#-contents) · [Naming convention](#-naming-convention) · [Methods](#-methods) · [Validation](#-validation) · [How to run](#-how-to-run) · [Contact](#-contact)
 
 </div>
 
@@ -25,7 +25,7 @@ This repository contains MATLAB codes with **analytical solutions for the bendin
 
 They can be used as **reference solutions**, for example to verify finite element models, and as **study material** on plate theory.
 
-<!-- Add here the plate theory used (for example classical, first-order shear deformation) and the context of the codes (coursework, research) -->
+All the solutions use **classical (Kirchhoff) plate theory**, so transverse shear deformation is neglected and the results are thickness-independent once normalised. The analytical values pair with [AnalysisOfMindlinPlate](https://github.com/PortelaRenan/AnalysisOfMindlinPlate), where they serve as references for a finite element convergence study.
 
 ## 📂 Contents
 
@@ -58,14 +58,20 @@ For example, `Navier_laminado_ort_uni.m` is the Navier solution for a laminated 
 - **Navier solution**: for rectangular plates **simply supported on all four edges**. The load and the displacements are expanded in double Fourier series, which turns the governing equations into algebraic equations for each term of the series.
 - **Lévy solution**: for rectangular plates with **two opposite edges simply supported**, while the other two edges can have different boundary conditions (free, clamped or simply supported). The solution uses a single Fourier series, and the remaining ordinary differential equation is solved analytically.
 
-<!--
-## 🖼️ Results
-Add plots of the deflection and stresses here. Save the images in an images/ folder, for example:
+## ✅ Validation
 
-| Isotropic plate | Orthotropic plate | Laminated plate |
-|:---:|:---:|:---:|
-| ![Iso](images/iso.png) | ![Ort](images/ort.png) | ![Lam](images/laminated.png) |
--->
+Centre deflection of a square plate (a = b), simply supported on all edges, from the Navier scripts with 19 × 19 odd series terms (the sinusoidal cases are exact with one term):
+
+| Script | Case | Normalised centre deflection | Reference |
+|---|---|---|---|
+| `Navier_single_iso_uni.m` | Isotropic, ν = 0.3, uniform load | w D / (q₀ a⁴) = **0.004062** | 0.00406 (Timoshenko and Woinowsky-Krieger, 1959) |
+| `Navier_single_iso_sin.m` | Isotropic, sinusoidal load | w D / (q₀ a⁴) = **0.002566** | 1 / (4π⁴) = 0.002566 (exact) |
+| `Navier_single_ort_sin.m` | Single 0° orthotropic layer, sinusoidal load | w̄ = **0.4312** | Closed form, one term |
+| `Navier_single_ort_uni.m` | Single 0° orthotropic layer, uniform load | w̄ = **0.6497** | |
+| `Navier_laminado_ort_sin.m` | [0/90/0] laminate, equal plies, sinusoidal load | w̄ = **0.4312** | 0.4312, CLPT (Reddy, 2004) |
+| `Navier_laminado_ort_uni.m` | [0/90/0] laminate, equal plies, uniform load | w̄ = **0.6660** | |
+
+Orthotropic and laminated cases use E₁/E₂ = 25, G₁₂/E₂ = 0.5, ν₁₂ = 0.25, and w̄ = 100 w E₂ h³ / (q₀ a⁴). Values were computed with GNU Octave 8.4; the energy-norm sections need the Symbolic toolbox and were not part of this check.
 
 ## 🚀 How to run
 
@@ -79,7 +85,7 @@ Navier_single_iso_uni
 
 You can also open a script in the MATLAB editor and click **Run**.
 
-<!-- Describe the inputs (plate dimensions, material properties, load, number of series terms) and the outputs here -->
+The inputs (material properties, ply angles and thicknesses, plate dimensions, load and number of series terms `APX`) are set at the top of each script. The scripts print the centre deflection, and the laminated and orthotropic ones also compute the normalised deflection `w_hat` and the bending moments.
 
 ## 📚 Further reading
 
@@ -104,7 +110,6 @@ Distributed under the **MIT** license. See the [`LICENSE`](LICENSE) file for det
 **Renan Portela**, PhD in Mechanical Engineering (University of Waterloo, Canada) · Master's in Mechanical Engineering (UNICAMP)
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/renan-miranda-portela)
-[![Email](https://img.shields.io/badge/E--mail-D14836?logo=gmail&logoColor=white)](mailto:YOUR-EMAIL@example.com)
 
 ---
 

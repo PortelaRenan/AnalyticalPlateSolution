@@ -1,7 +1,7 @@
 % PROBLEMA DE PLACA/LAMINADO SOB CARGA UNIFORME
 % REDDY PAG. 252 TAB: 5.2.2
 
-%%   LIMPAR MEMÓRIA E FECHAR JANELAS
+%%   LIMPAR MEMÃ“RIA E FECHAR JANELAS
 clear 
 close all
 clc
@@ -52,7 +52,7 @@ switch caso
                2  1   2];
 end
               
-%% RIGIDEZ FLEXURAL - MAT. ORTOTRÓPICO
+%% RIGIDEZ FLEXURAL - MAT. ORTOTRÃ“PICO
 D = zeros(3,3);
 NL = size(lam,1);
 
@@ -67,7 +67,7 @@ for i = 1 : NL
     m = cos(theta);
     n = sin(theta);
     T = [m^2 n^2 2*m*n; n^2 m^2 -2*m*n; -m*n m*n m^2-n^2];
-    Q_bar = T\Q*T;
+    Q_bar = T\Q/T';   % Qbar = inv(T)*Q*inv(T)'
     
     ht = geo(lam(i,3),2);
     hb = geo(lam(i,3),3);

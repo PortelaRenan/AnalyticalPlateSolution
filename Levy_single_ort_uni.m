@@ -17,13 +17,13 @@ Qn = 4*q0/pi/n;
 lambda1 = sqrt( beta^2/2/D11*( sqrt(D11*D22) + (D12 + 2*D66) ) );
 lambda2 = sqrt( beta^2/2/D11*( sqrt(D11*D22) - (D12 + 2*D66) ) );
 
-% SOLU«√O HOMOG NEA
+% SOLU√á√ÉO HOMOG√äNEA
 Wh = (An*cos(lambda2*x) + Bn*sin(lambda2*x))*cosh(lambda1*x) + (Cn*cos(lambda2*x) + Dn*sin(lambda2*x))*sinh(lambda1*x);
 
-% SOLU«√O PARTICULAR
+% SOLU√á√ÉO PARTICULAR
 Wp = Qn/D22/beta^4;
 
-% SOLU«√O GERAL
+% SOLU√á√ÉO GERAL
 W = (Wh + Wp)*sin(beta*y);
 
 dWdx = diff(W,x);
@@ -42,7 +42,7 @@ Cbcs = solve(eq1, eq2, eq3, eq4, An, Bn, Cn, Dn);
 W_levy = subs(W, [An Bn Cn Dn], [Cbcs.An Cbcs.Bn Cbcs.Cn Cbcs.Dn]);
 Wcenter = subs(W_levy, [x y], [0.5 0.5]);
 
-%% DESLOCAMENTO M¡XIMO
+%% DESLOCAMENTO M√ÅXIMO
 
 APX = 19;
 odd = 1:2:2*APX;
@@ -52,4 +52,4 @@ for N = 1 : APX
     Wmax = Wmax + subs(Wcenter, n, odd(N));
 end
 
-fprintf('Deslocamento m·ximo = %4.4f \n', double(Wmax)*100*h^3)
+fprintf('Deslocamento m√°ximo = %4.4f \n', double(Wmax)*100*h^3)
