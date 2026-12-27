@@ -1,4 +1,4 @@
-%%   LIMPAR MEMÓRIA E FECHAR JANELAS
+%%   LIMPAR MEMÃ“RIA E FECHAR JANELAS
 clear 
 close all
 clc
@@ -16,7 +16,7 @@ theta(1) = 0;
 h = 0.01;
 a = 1; b = 1; s = b/a;
 
-%% RIGIDEZ FLEXURAL - MAT. ORTOTRÓPICO
+%% RIGIDEZ FLEXURAL - MAT. ORTOTRÃ“PICO
 
 D = zeros(3,3);
 
@@ -26,7 +26,7 @@ for i = 1 : 1
     m = cos(theta(i));
     n = sin(theta(i));
     T = [m^2 n^2 2*m*n; n^2 m^2 -2*m*n; -m*n m*n m^2-n^2];
-    Q_bar = T\Q*T;
+    Q_bar = T\Q/T';   % Qbar = inv(T)*Q*inv(T)'
     
     D(1,1) = 1/3*Q_bar(1,1)*((h/2)^3 - (-h/2)^3);
     D(1,2) = 1/3*Q_bar(1,2)*((h/2)^3 - (-h/2)^3);
@@ -59,7 +59,7 @@ end
 disp(W)
 w_hat = W*E2*h^3/a^4/q0*1e2;
 
-%% TENSÕES
+%% TENSÃ•ES
 
 strxx = 6*Mxx/h^2;
 stryy = 6*Myy/h^2;
